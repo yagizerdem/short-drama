@@ -1,66 +1,48 @@
-"use client"
+"use client";
 
-import { useEdgesState, useNodesState } from "@xyflow/react"
-import type { OnEdgesChange, OnNodesChange } from "@xyflow/react"
-import { createContext, useContext, useState } from "react"
-import type { BaseEdge, BaseEdgeData, BaseNode, BaseNodeData } from "@short-drama/nodes-shared"
+import { createContext, useContext, useMemo, useState } from "react";
 
-export type Tool = "select" | "hand"
+export type Tool = "select" | "hand";
 
 export type WorkflowSettings = {
-  tool: Tool
-}
+  tool: Tool;
+};
 
 type WorkflowProviderState = {
-  workflowSettings: WorkflowSettings
-  setWorkflowSettings: React.Dispatch<React.SetStateAction<WorkflowSettings>>
-  nodes: BaseNode<BaseNodeData>[]
-  setNodes: React.Dispatch<React.SetStateAction<BaseNode<BaseNodeData>[]>>
-  onNodesChange: OnNodesChange<BaseNode<BaseNodeData>>
-  edges: BaseEdge<BaseEdgeData>[]
-  setEdges: React.Dispatch<React.SetStateAction<BaseEdge<BaseEdgeData>[]>>
-  onEdgesChange: OnEdgesChange<BaseEdge<BaseEdgeData>>
-}
+  workflowSettings: WorkflowSettings;
+  setWorkflowSettings: React.Dispatch<React.SetStateAction<WorkflowSettings>>;
+};
 
-
-// undefined default so useWorkflow can detect a missing provider
-const WorkflowProviderContext = createContext<WorkflowProviderState | undefined>(undefined)
+const WorkflowProviderContext = createContext<
+  WorkflowProviderState | undefined
+>(undefined);
 
 type WorkflowProviderProps = {
-  children: React.ReactNode
-}
-
-const initialNodes: BaseNode<BaseNodeData>[] = []
-const initialEdges: BaseEdge<BaseEdgeData>[] = []
+  children: React.ReactNode;
+};
 
 export function WorkflowProvider({ children }: WorkflowProviderProps) {
-  const [workflowSettings, setWorkflowSettings] = useState<WorkflowSettings>({ tool: "select" })
-  const [nodes, setNodes, onNodesChange] = useNodesState<BaseNode<BaseNodeData>>(initialNodes);
-  const [edges, setEdges, onEdgesChange] = useEdgesState<BaseEdge<BaseEdgeData>>(initialEdges);
+  const [workflowSettings, setWorkflowSettings] = useState<WorkflowSettings>({
+    tool: "select",
+  });
 
-  const value: WorkflowProviderState = {
-    workflowSettings,
-    setWorkflowSettings,
-    nodes,
-    setNodes,
-    onNodesChange,
-    edges,
-    setEdges,
-    onEdgesChange
-  }
+  const value = useMemo(
+    () => ({ workflowSettings, setWorkflowSettings }),
+    [workflowSettings],
+  );
 
   return (
     <WorkflowProviderContext.Provider value={value}>
       {children}
     </WorkflowProviderContext.Provider>
-  )
+  );
 }
 
 export const useWorkflow = () => {
-  const context = useContext(WorkflowProviderContext)
+  const context = useContext(WorkflowProviderContext);
 
   if (context === undefined)
-    throw new Error("useWorkflow must be used within a WorkflowProvider")
+    throw new Error("useWorkflow must be used within a WorkflowProvider");
 
-  return context
-}
+  return context;
+};

@@ -1,5 +1,12 @@
 {
   "files.associations": {
     "**/packages/shadcnui/src/styles/globals.css": "tailwindcss"
+  },
+  "tailwindCSS.experimental.configFile": {
+    "apps/studio/src/app/globals.css": [
+      "apps/studio/**",
+      "packages/**"
+    ],
+    "apps/sandbox/src/app/globals.css": "apps/sandbox/**"
   }
 }

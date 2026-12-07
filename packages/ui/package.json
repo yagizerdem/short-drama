@@ -1,0 +1,19 @@
+{
+  "name": "@short-drama/ui",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@short-drama/shadcnui": "workspace:*",
+    "lucide-react": "^1.88.0",
+    "react": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3"
+  }
+}

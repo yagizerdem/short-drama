@@ -1,6 +1,6 @@
 "use client";
 
-import { Panel } from "@xyflow/react";
+import { Panel, useNodesState, useReactFlow } from "@xyflow/react";
 import {
   AudioLinesIcon,
   BookOpenIcon,
@@ -36,9 +36,14 @@ import {
   TooltipTrigger,
 } from "@short-drama/shadcnui/components/ui/tooltip";
 import { Tool, useWorkflow } from "@/providers/workflow-provider";
-import type { NodeKind } from "@short-drama/nodes-shared";
+import type {
+  BaseNode,
+  BaseNodeData,
+  NodeKind,
+} from "@short-drama/nodes-shared";
 import { v4 as uuidv4 } from "uuid";
 import { ThemeToggle } from "./theme-toggle";
+import { useViewportStore } from "@xyflow/react";
 
 type ToolbarProps = {
   onSearch?: () => void;
@@ -61,20 +66,47 @@ const nodeKinds: { kind: NodeKind; label: string; icon: LucideIcon }[] = [
   { kind: "audio", label: "Audio", icon: AudioLinesIcon },
 ];
 
+const DEFAULT_NODE_WIDTH = 300;
+const DEFAULT_NODE_HEIGHT = 200;
+
 export default function Toolbar({ onSearch }: ToolbarProps) {
-  const { workflowSettings, setWorkflowSettings, setNodes } = useWorkflow();
+  const { workflowSettings, setWorkflowSettings } = useWorkflow();
+  const { addNodes, getViewport, getNodes, updateNode } =
+    useReactFlow<BaseNode<BaseNodeData>>();
+  const width = useViewportStore((state) => state.width);
+  const height = useViewportStore((state) => state.height);
 
   function addNode(kind: NodeKind) {
-    setNodes((prev) => [
-      ...prev,
-      {
-        id: `node-${uuidv4()}`,
-        data: { nodeKind: kind, title: kind } as const,
-        position: { x: 0, y: 0 },
-        type: "text",
-        ariaLabel: `Node of kind ${kind}`,
-      },
-    ]);
+    const viewPort = getViewport();
+    const mixX =
+      (width / 2 - viewPort.x) / viewPort.zoom - DEFAULT_NODE_WIDTH / 2;
+    const mixY =
+      (height / 2 - viewPort.y) / viewPort.zoom - DEFAULT_NODE_HEIGHT / 2;
+
+    addNodes({
+      id: `node-${uuidv4()}`,
+      data: { nodeKind: kind, title: kind },
+      position: { x: mixX, y: mixY },
+      type: kind,
+      ariaLabel: `Node of kind ${kind}`,
+      width: DEFAULT_NODE_WIDTH,
+      height: DEFAULT_NODE_HEIGHT,
+      zIndex: 1,
+      selectable: workflowSettings.tool === "select",
+      draggable: workflowSettings.tool === "select",
+    });
+  }
+
+  function handleToolChange(tool: Tool) {
+    setWorkflowSettings({ ...workflowSettings, tool });
+    const nodes = getNodes();
+    nodes.forEach((node) => {
+      updateNode(node.id, {
+        ...node,
+        selectable: tool === "select",
+        draggable: tool === "select",
+      });
+    });
   }
 
   return (
@@ -127,9 +159,7 @@ export default function Toolbar({ onSearch }: ToolbarProps) {
                     }
                     aria-label={label}
                     aria-pressed={workflowSettings.tool === tool}
-                    onClick={() =>
-                      setWorkflowSettings({ ...workflowSettings, tool: tool })
-                    }
+                    onClick={() => handleToolChange(tool)}
                   />
                 }
               >
