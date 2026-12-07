@@ -6,9 +6,7 @@
     "resolvePackageJsonImports": true,
     "rootDir": "./src",
     "outDir": "./dist",
-    "paths": {
-      "@/*": ["./*"]
-    }
+    "exactOptionalPropertyTypes": false
   },
   "include": ["src"]
 }
