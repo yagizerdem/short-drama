@@ -185,8 +185,10 @@ try {
 ## Development
 
 ```bash
-pnpm --filter @short-drama/file build   # or: scripts/build.sh file
-pnpm --filter @short-drama/file dev     # tsc --watch
+pnpm --filter @short-drama/file typecheck   # tsc --noEmit
+
+This is a Just-in-Time package: `exports` points at `src/index.ts` and there is no build
+step. The consuming app's bundler compiles it.
 ```
 
 Dependencies:

@@ -7,6 +7,9 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
+    "@short-drama/nodes-shared": "workspace:*",
+    "@short-drama/shadcnui": "workspace:*",
+    "@xyflow/react": "^13.0.3",
     "react": "^19.3.1"
   },
   "devDependencies": {

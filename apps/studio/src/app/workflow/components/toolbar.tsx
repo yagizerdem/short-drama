@@ -1,6 +1,6 @@
-"use client"
+"use client";
 
-import { Panel } from "@xyflow/react"
+import { Panel } from "@xyflow/react";
 import {
   AudioLinesIcon,
   BookOpenIcon,
@@ -14,10 +14,10 @@ import {
   SearchIcon,
   TypeIcon,
   VideoIcon,
-} from "lucide-react"
-import type { LucideIcon } from "lucide-react"
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
-import { Button } from "@short-drama/shadcnui/components/ui/button"
+import { Button } from "@short-drama/shadcnui/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -27,38 +27,56 @@ import {
   DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuTrigger,
-} from "@short-drama/shadcnui/components/ui/dropdown-menu"
-import { Separator } from "@short-drama/shadcnui/components/ui/separator"
+} from "@short-drama/shadcnui/components/ui/dropdown-menu";
+import { Separator } from "@short-drama/shadcnui/components/ui/separator";
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "@short-drama/shadcnui/components/ui/tooltip"
-
-export type Tool = "select" | "hand"
-export type NodeKind = "text" | "image" | "video" | "audio"
+} from "@short-drama/shadcnui/components/ui/tooltip";
+import { Tool, useWorkflow } from "@/providers/workflow-provider";
+import type { NodeKind } from "@short-drama/nodes-shared";
+import { v4 as uuidv4 } from "uuid";
+import { ThemeToggle } from "./theme-toggle";
 
 type ToolbarProps = {
-  tool: Tool
-  onToolChange: (tool: Tool) => void
-  onAddNode?: (kind: NodeKind) => void
-  onSearch?: () => void
-}
+  onSearch?: () => void;
+};
 
-const tools: { id: Tool; label: string; shortcut: string; icon: LucideIcon }[] = [
-  { id: "select", label: "Select", shortcut: "V", icon: MousePointer2Icon },
-  { id: "hand", label: "Hand", shortcut: "H", icon: HandIcon },
-]
+const tools: {
+  tool: Tool;
+  label: string;
+  shortcut: string;
+  icon: LucideIcon;
+}[] = [
+  { tool: "select", label: "Select", shortcut: "V", icon: MousePointer2Icon },
+  { tool: "hand", label: "Hand", shortcut: "H", icon: HandIcon },
+];
 
-const nodeKinds: { id: NodeKind; label: string; icon: LucideIcon }[] = [
-  { id: "text", label: "Text", icon: TypeIcon },
-  { id: "image", label: "Image", icon: ImageIcon },
-  { id: "video", label: "Video", icon: VideoIcon },
-  { id: "audio", label: "Audio", icon: AudioLinesIcon },
-]
+const nodeKinds: { kind: NodeKind; label: string; icon: LucideIcon }[] = [
+  { kind: "text", label: "Text", icon: TypeIcon },
+  { kind: "image", label: "Image", icon: ImageIcon },
+  { kind: "video", label: "Video", icon: VideoIcon },
+  { kind: "audio", label: "Audio", icon: AudioLinesIcon },
+];
 
-export default function Toolbar({ tool, onToolChange, onAddNode, onSearch }: ToolbarProps) {
+export default function Toolbar({ onSearch }: ToolbarProps) {
+  const { workflowSettings, setWorkflowSettings, setNodes } = useWorkflow();
+
+  function addNode(kind: NodeKind) {
+    setNodes((prev) => [
+      ...prev,
+      {
+        id: `node-${uuidv4()}`,
+        data: { nodeKind: kind, title: kind } as const,
+        position: { x: 0, y: 0 },
+        type: "text",
+        ariaLabel: `Node of kind ${kind}`,
+      },
+    ]);
+  }
+
   return (
     <Panel position="bottom-center">
       <TooltipProvider delay={300}>
@@ -83,8 +101,8 @@ export default function Toolbar({ tool, onToolChange, onAddNode, onSearch }: Too
             <DropdownMenuContent side="top" sideOffset={8} className="w-44">
               <DropdownMenuGroup>
                 <DropdownMenuLabel>Add node</DropdownMenuLabel>
-                {nodeKinds.map(({ id, label, icon: Icon }) => (
-                  <DropdownMenuItem key={id} onClick={() => onAddNode?.(id)}>
+                {nodeKinds.map(({ kind, label, icon: Icon }) => (
+                  <DropdownMenuItem key={kind} onClick={() => addNode(kind)}>
                     <Icon />
                     {label}
                   </DropdownMenuItem>
@@ -95,16 +113,23 @@ export default function Toolbar({ tool, onToolChange, onAddNode, onSearch }: Too
 
           <Separator orientation="vertical" className="mx-0.5 h-5!" />
 
-          {tools.map(({ id, label, shortcut, icon: Icon }) => (
-            <Tooltip key={id}>
+          {tools.map(({ tool, label, shortcut, icon: Icon }) => (
+            <Tooltip key={tool}>
               <TooltipTrigger
                 render={
                   <Button
+                    className={
+                      workflowSettings.tool == tool ? "bg-chart-2" : ""
+                    }
                     size="icon"
-                    variant={tool === id ? "secondary" : "ghost"}
+                    variant={
+                      workflowSettings.tool === tool ? "secondary" : "ghost"
+                    }
                     aria-label={label}
-                    aria-pressed={tool === id}
-                    onClick={() => onToolChange(id)}
+                    aria-pressed={workflowSettings.tool === tool}
+                    onClick={() =>
+                      setWorkflowSettings({ ...workflowSettings, tool: tool })
+                    }
                   />
                 }
               >
@@ -119,7 +144,12 @@ export default function Toolbar({ tool, onToolChange, onAddNode, onSearch }: Too
           <Tooltip>
             <TooltipTrigger
               render={
-                <Button size="icon" variant="ghost" aria-label="Search nodes" onClick={onSearch} />
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  aria-label="Search nodes"
+                  onClick={onSearch}
+                />
               }
             >
               <SearchIcon />
@@ -132,7 +162,9 @@ export default function Toolbar({ tool, onToolChange, onAddNode, onSearch }: Too
               <DropdownMenuTrigger
                 render={
                   <TooltipTrigger
-                    render={<Button size="icon" variant="ghost" aria-label="Help" />}
+                    render={
+                      <Button size="icon" variant="ghost" aria-label="Help" />
+                    }
                   />
                 }
               >
@@ -140,7 +172,12 @@ export default function Toolbar({ tool, onToolChange, onAddNode, onSearch }: Too
               </DropdownMenuTrigger>
               <TooltipContent>Help</TooltipContent>
             </Tooltip>
-            <DropdownMenuContent side="top" align="end" sideOffset={8} className="w-52">
+            <DropdownMenuContent
+              side="top"
+              align="end"
+              sideOffset={8}
+              className="w-52"
+            >
               <DropdownMenuGroup>
                 <DropdownMenuItem>
                   <BookOpenIcon />
@@ -159,8 +196,12 @@ export default function Toolbar({ tool, onToolChange, onAddNode, onSearch }: Too
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
+
+          <Separator orientation="vertical" className="mx-0.5 h-5!" />
+
+          <ThemeToggle />
         </div>
       </TooltipProvider>
     </Panel>
-  )
+  );
 }

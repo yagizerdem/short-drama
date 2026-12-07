@@ -1,6 +1,8 @@
 "use client"
 
+import { QueryProvider } from "./query-provider"
 import { ThemeProvider } from "./theme-provider"
+import { WorkflowProvider } from "./workflow-provider"
 
 type BaseProviderProps = {
   children: React.ReactNode
@@ -8,8 +10,12 @@ type BaseProviderProps = {
 
 export function BaseProvider({ children }: BaseProviderProps) {
   return (
-    <ThemeProvider defaultTheme="system" storageKey="short-drama-theme">
-      {children}
-    </ThemeProvider>
+    <QueryProvider>
+      <ThemeProvider defaultTheme="system" storageKey="short-drama-theme">
+        <WorkflowProvider>
+          {children}
+        </WorkflowProvider>
+      </ThemeProvider>
+    </QueryProvider>
   )
 }
