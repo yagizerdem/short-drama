@@ -1,5 +1,12 @@
 {
   "skills": {
+    "express-typescript": {
+      "commit": "7682ca77710e0971eab4e0ae5dddfa281aea0ba5",
+      "computedHash": "246f38358aa85ce3b172c23913c3874d842ce4dda7c30f56889e26eab6115c60",
+      "skillPath": "express-typescript/SKILL.md",
+      "source": "Mindrally/skills",
+      "sourceType": "github"
+    },
     "find-skills": {
       "commit": "e2bece1fddab64ee0a3f63f143c0fb507b5d91ab",
       "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
@@ -46,6 +53,13 @@
       "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
       "computedHash": "5564dab4bcade8f4c61fc81220cecc5cf62802574a1c90ee30b47c830e4410c3",
       "skillPath": "plugins/developer-essentials/skills/monorepo-management/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "nodejs-backend-patterns": {
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "computedHash": "e478380e9c9d245d0c4caf6574d00934aca71fc62101e571262cdd26f958f4f1",
+      "skillPath": "plugins/javascript-typescript/skills/nodejs-backend-patterns/SKILL.md",
       "source": "wshobson/agents",
       "sourceType": "github"
     },

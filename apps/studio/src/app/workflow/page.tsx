@@ -1,5 +1,6 @@
 "use client";
 
+import { ImageNode } from "@short-drama/image-node";
 import { TextNode } from "@short-drama/text-node";
 import {
   ReactFlow,
@@ -26,6 +27,7 @@ import { useCallback } from "react";
 
 const nodeTypes: NodeTypes = {
   text: TextNode,
+  image: ImageNode,
 };
 
 const initialNodes: BaseNode<BaseNodeData>[] = [];

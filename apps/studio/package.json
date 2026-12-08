@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
+    "@short-drama/image-node": "workspace:*",
     "@short-drama/nodes-shared": "workspace:*",
     "@short-drama/shadcnui": "workspace:*",
     "@short-drama/text-node": "workspace:*",
