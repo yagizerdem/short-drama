@@ -1,19 +1,15 @@
 "use client";
 
-import { Panel, useNodesState, useReactFlow } from "@xyflow/react";
+import { NodeHandle, Panel, useNodesState, useReactFlow } from "@xyflow/react";
 import {
-  AudioLinesIcon,
   BookOpenIcon,
   BugIcon,
   CircleHelpIcon,
   HandIcon,
-  ImageIcon,
   KeyboardIcon,
   MousePointer2Icon,
   PlusIcon,
   SearchIcon,
-  TypeIcon,
-  VideoIcon,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -36,11 +32,13 @@ import {
   TooltipTrigger,
 } from "@short-drama/shadcnui/components/ui/tooltip";
 import { Tool, useWorkflow } from "@/providers/workflow-provider";
-import type {
-  BaseNode,
-  BaseNodeData,
-  NodeKind,
-} from "@short-drama/nodes-shared";
+import {
+  nodeHandles,
+  nodeKindIcons,
+  type BaseNode,
+  type BaseNodeData,
+  type NodeKind,
+} from "@short-drama/nodes-scaffold";
 import { v4 as uuidv4 } from "uuid";
 import { ThemeToggle } from "./theme-toggle";
 import { useViewportStore } from "@xyflow/react";
@@ -59,11 +57,16 @@ const tools: {
   { tool: "hand", label: "Hand", shortcut: "H", icon: HandIcon },
 ];
 
-const nodeKinds: { kind: NodeKind; label: string; icon: LucideIcon }[] = [
-  { kind: "text", label: "Text", icon: TypeIcon },
-  { kind: "image", label: "Image", icon: ImageIcon },
-  { kind: "video", label: "Video", icon: VideoIcon },
-  { kind: "audio", label: "Audio", icon: AudioLinesIcon },
+const nodeKinds: { kind: NodeKind; label: string }[] = [
+  { kind: "text", label: "Text" },
+  { kind: "image", label: "Image" },
+  { kind: "video", label: "Video" },
+  { kind: "audio", label: "Audio" },
+  { kind: "image-generation", label: "Image generation" },
+  { kind: "video-generation", label: "Video generation" },
+  { kind: "audio-generation", label: "Audio generation" },
+  { kind: "frame-analysis", label: "Frame analysis" },
+  { kind: "previs", label: "Previs" },
 ];
 
 const DEFAULT_NODE_WIDTH = 300;
@@ -85,7 +88,12 @@ export default function Toolbar({ onSearch }: ToolbarProps) {
 
     addNodes({
       id: `node-${uuidv4()}`,
-      data: { nodeKind: kind, title: kind },
+      data: {
+        nodeKind: kind,
+        title: kind,
+        handles: nodeHandles[kind],
+        icon: nodeKindIcons[kind],
+      },
       position: { x: mixX, y: mixY },
       type: kind,
       ariaLabel: `Node of kind ${kind}`,
@@ -133,12 +141,15 @@ export default function Toolbar({ onSearch }: ToolbarProps) {
             <DropdownMenuContent side="top" sideOffset={8} className="w-44">
               <DropdownMenuGroup>
                 <DropdownMenuLabel>Add node</DropdownMenuLabel>
-                {nodeKinds.map(({ kind, label, icon: Icon }) => (
-                  <DropdownMenuItem key={kind} onClick={() => addNode(kind)}>
-                    <Icon />
-                    {label}
-                  </DropdownMenuItem>
-                ))}
+                {nodeKinds.map(({ kind, label }) => {
+                  const Icon = nodeKindIcons[kind];
+                  return (
+                    <DropdownMenuItem key={kind} onClick={() => addNode(kind)}>
+                      <Icon />
+                      {label}
+                    </DropdownMenuItem>
+                  );
+                })}
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>

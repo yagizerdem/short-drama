@@ -310,18 +310,39 @@ importers:
       '@gsap/react':
         specifier: ^2.1.2
         version: 2.1.2(gsap@3.15.1)(react@19.3.1)
+      '@short-drama/audio-generation-node':
+        specifier: workspace:*
+        version: link:../../packages/nodes/audio-generation-node
+      '@short-drama/audio-node':
+        specifier: workspace:*
+        version: link:../../packages/nodes/audio-node
+      '@short-drama/frame-analysis-node':
+        specifier: workspace:*
+        version: link:../../packages/nodes/frame-analysis-node
+      '@short-drama/image-generation-node':
+        specifier: workspace:*
+        version: link:../../packages/nodes/image-generation-node
       '@short-drama/image-node':
         specifier: workspace:*
         version: link:../../packages/nodes/image-node
-      '@short-drama/nodes-shared':
+      '@short-drama/nodes-scaffold':
         specifier: workspace:*
-        version: link:../../packages/nodes-shared
+        version: link:../../packages/nodes-scaffold
+      '@short-drama/previs-node':
+        specifier: workspace:*
+        version: link:../../packages/nodes/previs-node
       '@short-drama/shadcnui':
         specifier: workspace:*
         version: link:../../packages/shadcnui
       '@short-drama/text-node':
         specifier: workspace:*
         version: link:../../packages/nodes/text-node
+      '@short-drama/video-generation-node':
+        specifier: workspace:*
+        version: link:../../packages/nodes/video-generation-node
+      '@short-drama/video-node':
+        specifier: workspace:*
+        version: link:../../packages/nodes/video-node
       '@tanstack/react-query':
         specifier: ^5.108.6
         version: 5.108.6(@types/react@19.3.3)(react@19.3.1)
@@ -419,7 +440,7 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
-  packages/nodes-shared:
+  packages/nodes-scaffold:
     dependencies:
       '@short-drama/shadcnui':
         specifier: workspace:*
@@ -438,11 +459,121 @@ importers:
         specifier: ^19.3.3
         version: 19.3.3
 
+  packages/nodes/audio-generation-node:
+    dependencies:
+      '@short-drama/nodes-scaffold':
+        specifier: workspace:*
+        version: link:../../nodes-scaffold
+      '@short-drama/shadcnui':
+        specifier: workspace:*
+        version: link:../../shadcnui
+      '@xyflow/react':
+        specifier: ^13.0.3
+        version: 13.0.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(immer@11.2.14)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+      lucide-react:
+        specifier: ^1.88.0
+        version: 1.88.0(@types/react@19.3.3)(react@19.3.1)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+    devDependencies:
+      '@types/react':
+        specifier: ^19.3.3
+        version: 19.3.3
+
+  packages/nodes/audio-node:
+    dependencies:
+      '@short-drama/nodes-scaffold':
+        specifier: workspace:*
+        version: link:../../nodes-scaffold
+      '@short-drama/shadcnui':
+        specifier: workspace:*
+        version: link:../../shadcnui
+      '@xyflow/react':
+        specifier: ^13.0.3
+        version: 13.0.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(immer@11.2.14)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+      lucide-react:
+        specifier: ^1.88.0
+        version: 1.88.0(@types/react@19.3.3)(react@19.3.1)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+    devDependencies:
+      '@types/react':
+        specifier: ^19.3.3
+        version: 19.3.3
+
+  packages/nodes/frame-analysis-node:
+    dependencies:
+      '@short-drama/nodes-scaffold':
+        specifier: workspace:*
+        version: link:../../nodes-scaffold
+      '@short-drama/shadcnui':
+        specifier: workspace:*
+        version: link:../../shadcnui
+      '@xyflow/react':
+        specifier: ^13.0.3
+        version: 13.0.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(immer@11.2.14)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+      lucide-react:
+        specifier: ^1.88.0
+        version: 1.88.0(@types/react@19.3.3)(react@19.3.1)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+    devDependencies:
+      '@types/react':
+        specifier: ^19.3.3
+        version: 19.3.3
+
+  packages/nodes/image-generation-node:
+    dependencies:
+      '@short-drama/nodes-scaffold':
+        specifier: workspace:*
+        version: link:../../nodes-scaffold
+      '@short-drama/shadcnui':
+        specifier: workspace:*
+        version: link:../../shadcnui
+      '@xyflow/react':
+        specifier: ^13.0.3
+        version: 13.0.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(immer@11.2.14)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+      lucide-react:
+        specifier: ^1.88.0
+        version: 1.88.0(@types/react@19.3.3)(react@19.3.1)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+    devDependencies:
+      '@types/react':
+        specifier: ^19.3.3
+        version: 19.3.3
+
   packages/nodes/image-node:
     dependencies:
-      '@short-drama/nodes-shared':
+      '@short-drama/nodes-scaffold':
         specifier: workspace:*
-        version: link:../../nodes-shared
+        version: link:../../nodes-scaffold
+      '@short-drama/shadcnui':
+        specifier: workspace:*
+        version: link:../../shadcnui
+      '@xyflow/react':
+        specifier: ^13.0.3
+        version: 13.0.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(immer@11.2.14)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+      lucide-react:
+        specifier: ^1.88.0
+        version: 1.88.0(@types/react@19.3.3)(react@19.3.1)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+    devDependencies:
+      '@types/react':
+        specifier: ^19.3.3
+        version: 19.3.3
+
+  packages/nodes/previs-node:
+    dependencies:
+      '@short-drama/nodes-scaffold':
+        specifier: workspace:*
+        version: link:../../nodes-scaffold
       '@short-drama/shadcnui':
         specifier: workspace:*
         version: link:../../shadcnui
@@ -462,15 +593,59 @@ importers:
 
   packages/nodes/text-node:
     dependencies:
-      '@short-drama/nodes-shared':
+      '@short-drama/nodes-scaffold':
         specifier: workspace:*
-        version: link:../../nodes-shared
+        version: link:../../nodes-scaffold
       '@short-drama/shadcnui':
         specifier: workspace:*
         version: link:../../shadcnui
       '@short-drama/ui':
         specifier: workspace:*
         version: link:../../ui
+      '@xyflow/react':
+        specifier: ^13.0.3
+        version: 13.0.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(immer@11.2.14)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+      lucide-react:
+        specifier: ^1.88.0
+        version: 1.88.0(@types/react@19.3.3)(react@19.3.1)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+    devDependencies:
+      '@types/react':
+        specifier: ^19.3.3
+        version: 19.3.3
+
+  packages/nodes/video-generation-node:
+    dependencies:
+      '@short-drama/nodes-scaffold':
+        specifier: workspace:*
+        version: link:../../nodes-scaffold
+      '@short-drama/shadcnui':
+        specifier: workspace:*
+        version: link:../../shadcnui
+      '@xyflow/react':
+        specifier: ^13.0.3
+        version: 13.0.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(immer@11.2.14)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+      lucide-react:
+        specifier: ^1.88.0
+        version: 1.88.0(@types/react@19.3.3)(react@19.3.1)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+    devDependencies:
+      '@types/react':
+        specifier: ^19.3.3
+        version: 19.3.3
+
+  packages/nodes/video-node:
+    dependencies:
+      '@short-drama/nodes-scaffold':
+        specifier: workspace:*
+        version: link:../../nodes-scaffold
+      '@short-drama/shadcnui':
+        specifier: workspace:*
+        version: link:../../shadcnui
       '@xyflow/react':
         specifier: ^13.0.3
         version: 13.0.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(immer@11.2.14)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))

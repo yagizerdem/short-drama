@@ -71,8 +71,16 @@
 
 /* Slim, modern scrollbars for the window and every scrollable area, following the theme. */
 :root {
-  --scrollbar-thumb: color-mix(in oklch, var(--muted-foreground) 35%, transparent);
-  --scrollbar-thumb-hover: color-mix(in oklch, var(--muted-foreground) 60%, transparent);
+  --scrollbar-thumb: color-mix(
+    in oklch,
+    var(--muted-foreground) 35%,
+    transparent
+  );
+  --scrollbar-thumb-hover: color-mix(
+    in oklch,
+    var(--muted-foreground) 60%,
+    transparent
+  );
 }
 
 /* Chromium and Safari: a thin rounded thumb on a transparent track. */
@@ -129,7 +137,31 @@
   cursor: pointer;
 }
 
+.react-flow {
+  --xy-edge-stroke: var(--chart-2);
+  --xy-edge-stroke-width: 3;
+  --xy-edge-stroke-selected: var(--chart-1);
+}
+
 /* Tailwind only scans the app and shadcnui by default; include the node packages too. */
 @source "../../../../packages/nodes/**/*.{ts,tsx}";
-@source "../../../../packages/nodes-shared/**/*.{ts,tsx}";
+@source "../../../../packages/nodes-scaffold/**/*.{ts,tsx}";
 @source "../../../../packages/ui/**/*.{ts,tsx}";
+
+.react-flow {
+  --xy-edge-stroke: var(--chart-2);
+  --xy-edge-stroke-width: 3;
+  --xy-edge-stroke-selected: var(--destructive);
+}
+
+/* 6 + 4 matches React Flow's dashdraw offset of 10, so the loop has no visible jump. */
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke-dasharray: 6 4;
+  animation: dashdraw 0.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .react-flow__edge.selected .react-flow__edge-path {
+    animation: none;
+  }
+}
