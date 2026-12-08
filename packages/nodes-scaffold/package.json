@@ -1,5 +1,5 @@
 {
-  "name": "@short-drama/nodes-shared",
+  "name": "@short-drama/nodes-scaffold",
   "version": "0.0.1",
   "private": true,
   "type": "module",

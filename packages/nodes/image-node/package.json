@@ -7,7 +7,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@short-drama/nodes-shared": "workspace:*",
+    "@short-drama/nodes-scaffold": "workspace:*",
     "@short-drama/shadcnui": "workspace:*",
     "@xyflow/react": "^13.0.3",
     "lucide-react": "^1.88.0",

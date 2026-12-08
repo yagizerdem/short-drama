@@ -1,4 +1,4 @@
-import type { BaseNodeData } from "@short-drama/nodes-shared";
+import type { BaseNodeData } from "@short-drama/nodes-scaffold";
 
 export interface ImageNodeData extends BaseNodeData {
   image?: {

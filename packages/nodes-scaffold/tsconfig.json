@@ -4,7 +4,8 @@
     "moduleResolution": "bundler",
     "module": "esnext",
     "rootDir": "./src",
-    "outDir": "./dist"
+    "outDir": "./dist",
+    "exactOptionalPropertyTypes": false
   },
   "include": ["src"]
 }

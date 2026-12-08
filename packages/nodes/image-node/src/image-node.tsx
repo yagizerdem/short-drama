@@ -1,5 +1,5 @@
 import { Fragment, useRef, useState, type DragEvent } from "react";
-import { BaseNodeWrapper, type BaseNode } from "@short-drama/nodes-shared";
+import { BaseNodeWrapper, type BaseNode } from "@short-drama/nodes-scaffold";
 import { Button } from "@short-drama/shadcnui/components/ui/button";
 import { cn } from "@short-drama/shadcnui/lib/utils";
 import {

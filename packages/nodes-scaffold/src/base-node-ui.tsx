@@ -1,20 +1,11 @@
 import type { ReactNode } from "react";
 import type { NodeProps } from "@xyflow/react";
-import {
-  AudioLinesIcon,
-  ImageIcon,
-  TypeIcon,
-  VideoIcon,
-  ScalingIcon,
-  RefreshCwIcon,
-  TrashIcon,
-} from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { ScalingIcon, RefreshCwIcon, TrashIcon, BoxIcon } from "lucide-react";
 
 import { Card, CardContent } from "@short-drama/shadcnui/components/ui/card";
 import { cn } from "@short-drama/shadcnui/lib/utils";
-import type { BaseNode, BaseNodeData, NodeKind } from "./base-node";
-import { memo, useState } from "react";
+import { type BaseNode, type BaseNodeData } from "./base-node";
+import { useState } from "react";
 import {
   Handle,
   Position,
@@ -31,13 +22,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@short-drama/shadcnui/components/ui/dialog";
-
-export const nodeKindIcons: Record<NodeKind, LucideIcon> = {
-  text: TypeIcon,
-  image: ImageIcon,
-  video: VideoIcon,
-  audio: AudioLinesIcon,
-};
 
 interface DeleteNodeDialogProps {
   open: boolean;
@@ -91,7 +75,7 @@ export function BaseNodeWrapper<T extends BaseNodeData = BaseNodeData>({
   className,
   children,
 }: BaseNodeWrapperProps<T>) {
-  const Icon = nodeKindIcons[baseNode.type];
+  const Icon = baseNode.data.icon ?? BoxIcon;
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const { deleteElements } = useReactFlow();
 
@@ -142,16 +126,16 @@ export function BaseNodeWrapper<T extends BaseNodeData = BaseNodeData>({
         onConfirm={deleteNode}
       />
 
-      <Handle
-        type="source"
-        position={Position.Left}
-        className={handleClassName}
-      />
-      <Handle
-        type="target"
-        position={Position.Right}
-        className={handleClassName}
-      />
+      {baseNode.data.handles.map((handle) => (
+        <Handle
+          key={handle.id}
+          id={handle.id}
+          type={handle.type}
+          position={handle.type === "target" ? Position.Left : Position.Right}
+          title={handle.label}
+          className={handleClassName}
+        />
+      ))}
     </div>
   );
 }
