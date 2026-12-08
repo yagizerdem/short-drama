@@ -1,3 +1,4 @@
+import type { Connection } from "@xyflow/react";
 import type { BaseNode, BaseNodeData } from "./base-node";
 
 export type NodeDataType =
@@ -55,20 +56,20 @@ export function isTypeCompatible(
 }
 
 export function validateConnection(
-  fromHandle: NodeHandle,
-  toNodeHandle: NodeHandle,
-): NodeConnectionFeedback {
-  const isValid =
-    fromHandle.type === "source" &&
-    toNodeHandle.type === "target" &&
-    isTypeCompatible(fromHandle.dataType, toNodeHandle.dataType);
+  connection: Connection,
+  sourceNode: BaseNode<BaseNodeData>,
+  targetNode: BaseNode<BaseNodeData>,
+): boolean {
+  if (connection.source === connection.target) return false;
 
-  return {
-    handles: [
-      { id: fromHandle.id, type: fromHandle.type },
-      { id: toNodeHandle.id, type: toNodeHandle.type },
-    ],
-    nodeId: "",
-    status: isValid ? "valid" : "invalid",
-  };
+  const source = sourceNode.data.handles.find(
+    (h) => h.id === connection.sourceHandle && h.type === "source",
+  );
+  const target = targetNode.data.handles.find(
+    (h) => h.id === connection.targetHandle && h.type === "target",
+  );
+
+  return (
+    !!source && !!target && isTypeCompatible(source.dataType, target.dataType)
+  );
 }

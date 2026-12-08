@@ -81,29 +81,13 @@ export default function Workflow() {
   const onConnect = useCallback(
     (connection: Connection) => {
       const nodes = getNodes();
-
       const fromNode = nodes.find((node) => node.id === connection.source);
       const toNode = nodes.find((node) => node.id === connection.target);
-
       if (!fromNode || !toNode) {
         return;
       }
-      const fromHandle = fromNode.data.handles.find(
-        (handle) =>
-          handle.id === connection.sourceHandle && handle.type === "source",
-      );
-      const toHandle = toNode.data.handles.find(
-        (handle) =>
-          handle.id === connection.targetHandle && handle.type === "target",
-      );
-
-      if (!fromHandle || !toHandle) {
-        return;
-      }
-
-      const response = validateConnection(fromHandle, toHandle);
-
-      if (response.status === "valid") {
+      const flag = validateConnection(connection, fromNode, toNode);
+      if (flag) {
         setEdges((oldEdges) => addEdge(connection, oldEdges));
       }
     },
