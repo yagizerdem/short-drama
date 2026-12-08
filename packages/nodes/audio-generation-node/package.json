@@ -1,0 +1,19 @@
+{
+  "name": "@short-drama/audio-generation-node",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@short-drama/nodes-scaffold": "workspace:*",
+    "@short-drama/shadcnui": "workspace:*",
+    "@xyflow/react": "^13.0.3",
+    "lucide-react": "^1.88.0",
+    "react": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3"
+  }
+}
