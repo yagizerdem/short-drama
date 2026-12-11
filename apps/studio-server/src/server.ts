@@ -1,6 +1,7 @@
+import "dotenv/config";
 import app from "@/app.js";
 
-const port = Number(process.env.STUDIO_PORT ?? 4000);
+const port = Number(process.env.PORT ?? 4000);
 const SHUTDOWN_TIMEOUT_MS = 10_000;
 
 const server = app.listen(port, () => {

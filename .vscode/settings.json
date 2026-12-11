@@ -6,7 +6,6 @@
     "apps/studio/src/app/globals.css": [
       "apps/studio/**",
       "packages/**"
-    ],
-    "apps/sandbox/src/app/globals.css": "apps/sandbox/**"
+    ]
   }
 }
