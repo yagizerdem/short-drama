@@ -120,6 +120,8 @@ export default function Workflow() {
     [setEdges],
   );
 
+  console.log(nodes, edges);
+
   return (
     <div className="w-full h-full">
       <ReactFlow
