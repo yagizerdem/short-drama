@@ -39,7 +39,10 @@ import Toolbar from "./components/toolbar";
 import { pushNeighbors } from "./push-neighbors";
 import { useWorkflow } from "@/providers/workflow-provider";
 import { useCallback, useEffect } from "react";
-import { useCanvasAutosave, type CanvasSaveStatus } from "./use-canvas-autosave";
+import {
+  useCanvasAutosave,
+  type CanvasSaveStatus,
+} from "@/app/workflow/use-canvas-autosave";
 
 const nodeTypes: NodeTypes = {
   text: TextNode,
