@@ -4,7 +4,7 @@ import { ScalingIcon, RefreshCwIcon, TrashIcon, BoxIcon } from "lucide-react";
 
 import { Card, CardContent } from "@short-drama/shadcnui/components/ui/card";
 import { cn } from "@short-drama/shadcnui/lib/utils";
-import { type BaseNode, type BaseNodeData } from "./base-node";
+import { nodeKindIcons, type BaseNode, type BaseNodeData } from "./base-node";
 import { useState } from "react";
 import {
   Handle,
@@ -75,7 +75,7 @@ export function BaseNodeWrapper<T extends BaseNodeData = BaseNodeData>({
   className,
   children,
 }: BaseNodeWrapperProps<T>) {
-  const Icon = baseNode.data.icon ?? BoxIcon;
+  const Icon = nodeKindIcons[baseNode.data.nodeKind] ?? BoxIcon;
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const { deleteElements } = useReactFlow();
 

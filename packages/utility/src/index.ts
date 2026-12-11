@@ -1,3 +1,3 @@
-export * from "./http-status-code";
-export * from "./api-response";
-export * from "./errors";
+export * from "./http-status-code.ts";
+export * from "./api-response.ts";
+export * from "./errors.ts";

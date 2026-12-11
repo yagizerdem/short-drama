@@ -1,5 +1,5 @@
-import type { FormErrors } from "./errors";
-import { HttpStatusCode } from "./http-status-code";
+import type { FormErrors } from "./errors.ts";
+import { HttpStatusCode } from "./http-status-code.ts";
 
 interface ApiResponseOptions<T> {
   data?: T;

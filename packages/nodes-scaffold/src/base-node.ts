@@ -41,7 +41,6 @@ export type BaseNodeData = {
   nodeKind: NodeKind;
   title: string;
   handles: NodeHandle[];
-  icon?: LucideIcon;
 };
 
 export type BaseEdgeData = {

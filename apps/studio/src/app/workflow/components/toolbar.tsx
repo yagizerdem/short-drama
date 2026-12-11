@@ -92,7 +92,6 @@ export default function Toolbar({ onSearch }: ToolbarProps) {
         nodeKind: kind,
         title: kind,
         handles: nodeHandles[kind],
-        icon: nodeKindIcons[kind],
       },
       position: { x: mixX, y: mixY },
       type: kind,

@@ -14,6 +14,7 @@ import {
   MiniMap,
   Controls,
   Background,
+  Panel,
   useNodesState,
   useEdgesState,
   addEdge,
@@ -37,7 +38,8 @@ import {
 import Toolbar from "./components/toolbar";
 import { pushNeighbors } from "./push-neighbors";
 import { useWorkflow } from "@/providers/workflow-provider";
-import { useCallback } from "react";
+import { useCallback, useEffect } from "react";
+import { useCanvasAutosave, type CanvasSaveStatus } from "./use-canvas-autosave";
 
 const nodeTypes: NodeTypes = {
   text: TextNode,
@@ -59,11 +61,32 @@ const edgeTypes: EdgeTypes = {
 const initialNodes: BaseNode<BaseNodeData>[] = [];
 const initialEdges: BaseEdge<BaseEdgeData>[] = [];
 
+// ACT: a single canvas file until projects exist; derive the path from the open project then.
+const canvasPath = "canvases/default.json";
+
+const saveStatusLabels: Record<CanvasSaveStatus, string> = {
+  loading: "Loading…",
+  saving: "Saving…",
+  saved: "Saved",
+  error: "Not saved",
+  conflict: "Changed elsewhere, reload",
+};
+
 export default function Workflow() {
   const { workflowSettings } = useWorkflow();
   const [nodes, setNodes] = useNodesState(initialNodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
   const { getNodes } = useReactFlow<BaseNode<BaseNodeData>>();
+  const { status, scheduleSave } = useCanvasAutosave({
+    path: canvasPath,
+    setNodes,
+    setEdges,
+  });
+
+  // Fires on every node/edge update (selection included); the save itself skips unchanged content.
+  useEffect(() => {
+    scheduleSave();
+  }, [nodes, edges, scheduleSave]);
 
   const onNodesChange: OnNodesChange<BaseNode<BaseNodeData>> = useCallback(
     (changes) => {
@@ -106,6 +129,7 @@ export default function Workflow() {
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         onConnect={onConnect}
+        onMoveEnd={scheduleSave}
         connectionLineStyle={{
           stroke: "var(--chart-2)",
           strokeWidth: 3,
@@ -116,6 +140,13 @@ export default function Workflow() {
         <Controls />
         <Background />
         <Toolbar />
+        <Panel
+          position="top-right"
+          className="text-xs text-muted-foreground"
+          aria-live="polite"
+        >
+          {saveStatusLabels[status]}
+        </Panel>
       </ReactFlow>
     </div>
   );
